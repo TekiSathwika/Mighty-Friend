@@ -1,0 +1,52 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define ll long long
+
+void solve() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> a(n), to, mo;
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+        if (i % 2 == 0)
+            mo.push_back(a[i]); // even index
+        else
+            to.push_back(a[i]); // odd index
+    }
+
+    // Sort for greedy swapping
+    sort(to.begin(), to.end());                  // ascending
+    sort(mo.begin(), mo.end(), greater<int>());  // descending
+
+    // Perform at most k beneficial swaps
+    for (int i = 0; i < (int)min(to.size(), mo.size()) && k > 0; i++) {
+        if (to[i] < mo[i]) {
+            swap(to[i], mo[i]);
+            k--;
+        } else {
+            break; // no more beneficial swaps possible
+        }
+    }
+
+    // Calculate sums safely
+    ll t_sum = accumulate(to.begin(), to.end(), 0LL);
+    ll m_sum = accumulate(mo.begin(), mo.end(), 0LL);
+
+    cout << (t_sum > m_sum ? "YES" : "NO") << '\n';
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+
+    return 0;
+}
